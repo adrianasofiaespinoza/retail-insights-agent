@@ -1,4 +1,4 @@
-"""Streamlit chat UI for the Superstore assistant (R13), and CLI entry point.
+"""Streamlit chat UI for the Superstore assistant, and CLI entry point.
 
 Usage (from the project root, with Ollama running):
     streamlit run src/app.py                          # web UI

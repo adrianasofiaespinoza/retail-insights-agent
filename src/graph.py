@@ -1,4 +1,4 @@
-"""LangGraph agent: state, nodes and edges (R5, R6, R7).
+"""LangGraph agent: state, nodes and edges.
 
 START -> router -+- data_query -> generate_sql -> execute_sql -> check_sql -+- ok -> write_answer -> END
                  |                     ^                                    |
@@ -88,7 +88,7 @@ def router_node(state: AgentState) -> dict:
 
 
 def generate_sql_node(state: AgentState) -> dict:
-    # On a retry, the previous query and its error are sent back to the model (R7).
+    # On a retry, the previous query and its error are sent back to the model.
     query, calls, _ = chains.generate_sql_query(
         state["question"],
         history=format_history(previous_messages(state)),
@@ -125,7 +125,7 @@ def write_answer_node(state: AgentState) -> dict:
 
 
 def retrieve_glossary_node(state: AgentState) -> dict:
-    # RAG (R12): the most relevant sections of data/glossary.md. No LLM call (only embeddings).
+    # RAG: the most relevant sections of data/glossary.md. No LLM call (only embeddings).
     documents = search_glossary(state["question"])
     return {"context": format_glossary(documents)}
 
@@ -137,7 +137,7 @@ def explain_concept_node(state: AgentState) -> dict:
 
 
 def parallel_report_node(state: AgentState) -> dict:
-    # No LLM here: three fixed SQL queries run in parallel (RunnableParallel, R4).
+    # No LLM here: three fixed SQL queries run in parallel (RunnableParallel).
     filters = chains.extract_filters(state["question"])
     tables = chains.report_branches.invoke(filters)
     return {"filters": filters, "report_tables": tables}
@@ -160,11 +160,11 @@ def build_graph(max_attempts: int = MAX_SQL_ATTEMPTS, checkpointer=None):
     """Build and compile the agent.
 
     max_attempts: SQL attempts before giving up (3 = retry loop on, 1 = off, experiment E3).
-    checkpointer: MemorySaver keeps the state of each thread_id between questions (R6).
+    checkpointer: MemorySaver keeps the state of each thread_id between questions.
     """
 
     def check_sql(state: AgentState) -> str:
-        """Decide what to do after running the SQL (R7)."""
+        """Decide what to do after running the SQL."""
         if state["sql_error"] is None:
             return "ok"
         if state["attempts"] < max_attempts:

@@ -1,4 +1,4 @@
-"""Prompt templates for every LLM step (R1) and few-shot examples (R2).
+"""Prompt templates for every LLM step and few-shot examples.
 
 Each template has a system message (role and rules), input variables in {braces} and
 explicit output format instructions.
@@ -51,7 +51,7 @@ Notes:
 """
 
 # ---------------------------------------------------------------------------
-# SQL few-shot examples (R2): question -> expected JSON answer.
+# SQL few-shot examples: question -> expected JSON answer.
 # Every query below was run on the real database (see tests/test_chains.py).
 # ---------------------------------------------------------------------------
 SQL_EXAMPLES = [
@@ -116,7 +116,7 @@ def format_sql_examples(examples: list[dict]) -> str:
 
 
 # ---------------------------------------------------------------------------
-# SQL prompt (R1, R2)
+# SQL prompt
 # Variables: question, history, previous_error, format_instructions
 # ---------------------------------------------------------------------------
 sql_prompt = ChatPromptTemplate.from_messages([
@@ -142,7 +142,7 @@ sql_prompt = ChatPromptTemplate.from_messages([
 
 
 # ---------------------------------------------------------------------------
-# Router prompts (R1, R2, R5). Three versions for experiment E2.
+# Router prompts. Three versions for experiment E2.
 # Variables: question, history, format_instructions
 # ---------------------------------------------------------------------------
 ROUTER_SYSTEM = (
@@ -290,7 +290,7 @@ concept_prompt = ChatPromptTemplate.from_messages([
 
 
 # ---------------------------------------------------------------------------
-# Report prompt: synthesizes the three parallel branches into one report (R4).
+# Report prompt: synthesizes the three parallel branches into one report.
 # Variables: question, filters, sales, shipments, profit, language
 # ---------------------------------------------------------------------------
 report_prompt = ChatPromptTemplate.from_messages([

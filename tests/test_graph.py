@@ -54,7 +54,7 @@ class TestRetryLoop(unittest.TestCase):
             state = ask(build_graph(), "q", "t2")
         self.assertEqual(state["attempts"], 2)
         self.assertIsNone(state["sql_error"])
-        # The second call must receive the failed query and its error (R7).
+        # The second call must receive the failed query and its error.
         second_call = gen.call_args_list[1].kwargs
         self.assertEqual(second_call["previous_sql"], BAD_SQL.sql)
         self.assertIn("no such column", second_call["previous_error"])

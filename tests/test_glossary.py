@@ -1,4 +1,4 @@
-"""Tests for the glossary and its retriever (RAG, R12).
+"""Tests for the glossary and its retriever (RAG).
 
 The first group needs no Ollama. The retrieval group needs Ollama running with
 nomic-embed-text (embeddings only, no LLM); it is skipped if Ollama is not available.

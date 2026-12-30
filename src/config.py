@@ -1,4 +1,4 @@
-"""Central configuration: file paths, model names and inference parameters per node (R11).
+"""Central configuration: file paths, model names and inference parameters per node.
 
 Nodes never hard-code a model name or a temperature: they call chains.get_llm("<node>"),
 which reads the values from NODE_CONFIG below.
@@ -20,10 +20,10 @@ GLOSSARY_K = 3
 # Maximum number of rows returned by the SQL tool when the query has no LIMIT.
 SQL_DEFAULT_LIMIT = 50
 
-# Maximum number of SQL attempts in the retry loop (R7).
+# Maximum number of SQL attempts in the retry loop.
 MAX_SQL_ATTEMPTS = 3
 
-# Ollama models (open-weight, run locally, R10).
+# Ollama models (open-weight, run locally).
 SMALL_MODEL = "qwen2.5:3b"          # router, answers, explanations, report synthesis
 SQL_MODEL = "qwen2.5-coder:7b"      # SQL generation
 EMBEDDING_MODEL = "nomic-embed-text"  # embeddings for the glossary RAG
@@ -33,11 +33,11 @@ EMBEDDING_MODEL = "nomic-embed-text"  # embeddings for the glossary RAG
 # question and the answer without using too much RAM on a 16 GB laptop.
 NUM_CTX = 4096
 
-# Inference parameters per node (R11).
+# Inference parameters per node.
 # - temperature: randomness of the next-token choice (0 = always the most likely token).
 # - top_p: only sample from the smallest set of tokens whose probabilities add up to p.
 # - top_k: only sample from the k most likely tokens.
-# - json_mode: Ollama constrains the output to valid JSON (used for structured outputs, R9).
+# - json_mode: Ollama constrains the output to valid JSON (used for structured outputs).
 NODE_CONFIG = {
     # Classification must be stable: the same question must always get the same route.
     "router": {

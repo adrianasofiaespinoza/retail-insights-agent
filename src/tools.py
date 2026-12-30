@@ -1,4 +1,4 @@
-"""Tools used by the agent: the SQL tool (R8) and the glossary retriever (RAG, R12).
+"""Tools used by the agent: the SQL tool and the glossary retriever (RAG).
 
 Safety rules of the SQL tool:
 - The database is opened in read-only mode, so even a bad query cannot change data.
@@ -71,7 +71,7 @@ def run_sql(sql: str, params: tuple = ()) -> dict:
         rows = [dict(row) for row in conn.execute(query, params).fetchall()]
         return {"ok": True, "rows": rows, "error": None}
     except sqlite3.Error as exc:
-        # The error text is sent back to the SQL generator in the retry loop (R7).
+        # The error text is sent back to the SQL generator in the retry loop.
         return {"ok": False, "rows": [], "error": str(exc)}
     finally:
         if conn is not None:
@@ -110,7 +110,7 @@ def error_hint(error: str) -> str:
 
 
 # ---------------------------------------------------------------------------
-# Glossary retriever (RAG, R12)
+# Glossary retriever (RAG)
 #
 # 1. data/glossary.md is split into one chunk per "## " section (one business term or table).
 # 2. Each chunk is turned into a vector with nomic-embed-text (Ollama) and stored in Chroma.

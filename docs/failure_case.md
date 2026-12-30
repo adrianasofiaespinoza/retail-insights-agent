@@ -3,9 +3,6 @@
 Real failures found while building the agent, with the trace of visited nodes
 (`python src/graph.py --trace`), the cause and the fix.
 
-The project moved from the Northwind database to Superstore on 2026-12-01, so the earlier
-failure cases no longer apply and were removed. New cases will be added here.
-
 ---
 
 ## Case 1: Spanish answer translates column, table and value names (evaluation case co04)
@@ -25,8 +22,7 @@ Oficina en Casa ... la columna "segmento" en la tabla "clientes". Se unen "clien
 **What went wrong:** the 3B model translated the segment values (Consumer, Corporate, Home
 Office) and the table/column names (`segment`, `customers`, `orders`, `customer_id`), although
 the concept prompt says to keep table and column names in English. A user who filters by
-'Consumidor' or looks for a table "clientes" finds nothing. The same problem happened with
-Northwind before the change of dataset.
+'Consumidor' or looks for a table "clientes" finds nothing.
 
 **Status:** not fixed. Possible fixes: repeat the rule at the end of the human message (the
 place the model follows best, as with the language instruction), or ask the model to write

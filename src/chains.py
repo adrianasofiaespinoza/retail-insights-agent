@@ -1,12 +1,12 @@
 """LLM building blocks and chains.
 
-- get_llm: builds a ChatOllama model from the per-node settings in config.py (R11).
+- get_llm: builds a ChatOllama model from the per-node settings in config.py.
 - invoke_structured: runs prompt -> LLM -> PydanticOutputParser, retries once, then falls
-  back to a safe default (R9).
-- data_query_chain: sequential chain question -> SQL -> rows -> answer (R3).
+  back to a safe default.
+- data_query_chain: sequential chain question -> SQL -> rows -> answer.
 - report_chain: three fixed SQL branches run in parallel with RunnableParallel, then one
-  LLM call writes the report (R4).
-- router_chain: classifies the question and sends it to one of three chains (R5).
+  LLM call writes the report.
+- router_chain: classifies the question and sends it to one of three chains.
   The final agent does the same routing with a LangGraph conditional edge (graph.py).
 
 The single-step functions (route_question, generate_sql_query, write_answer, ...) are also
@@ -166,7 +166,7 @@ def explain_concept(question: str, context: str) -> str:
 
 
 # ---------------------------------------------------------------------------
-# R3: sequential chain. Each step adds one key to the dict and passes it on:
+# Sequential chain. Each step adds one key to the dict and passes it on:
 # {"question"} -> + "query" -> + "result" -> + "answer"
 # ---------------------------------------------------------------------------
 data_query_chain = (
@@ -178,7 +178,7 @@ data_query_chain = (
 
 
 # ---------------------------------------------------------------------------
-# R4: parallel report
+# Parallel report
 # ---------------------------------------------------------------------------
 # Spanish -> English names, so filters also work for questions in Spanish.
 CATEGORY_ALIASES = {
@@ -331,7 +331,7 @@ report_chain = (
 
 
 # ---------------------------------------------------------------------------
-# Concept chain: retrieve glossary sections (RAG, R12), then explain the term.
+# Concept chain: retrieve glossary sections (RAG), then explain the term.
 # {"question"} -> + "context" -> + "answer"
 # ---------------------------------------------------------------------------
 concept_chain = (
@@ -341,7 +341,7 @@ concept_chain = (
 
 
 # ---------------------------------------------------------------------------
-# R5: router chain. Adds "route", then RunnableBranch picks the first matching condition;
+# Router chain. Adds "route", then RunnableBranch picks the first matching condition;
 # the last chain (data_query_chain) is the default.
 # ---------------------------------------------------------------------------
 router_chain = (
