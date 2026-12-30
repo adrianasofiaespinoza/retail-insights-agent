@@ -19,9 +19,9 @@ from config import DB_PATH, EMBEDDING_MODEL, MAX_SQL_ATTEMPTS, SMALL_MODEL, SQL_
 
 # Label, icon and color of each route of the agent.
 ROUTES = {
-    "data_query": ("Data query", "🔎", "#4F46E5"),
-    "concept": ("Concept", "📘", "#0E9F6E"),
-    "report": ("Report", "📊", "#D97706"),
+    "data_query": ("Data query", "🔎", "#00A396"),
+    "concept": ("Concept", "📘", "#0B1B3A"),
+    "report": ("Report", "📊", "#4D7C0F"),
 }
 
 EXAMPLE_QUESTIONS = {
@@ -45,27 +45,28 @@ CAPABILITIES = [
 CSS = """
 <style>
 .block-container {padding-top: 3.2rem; max-width: 980px;}
-.hero {background: linear-gradient(120deg, #4F46E5 0%, #7C3AED 55%, #DB2777 100%);
+.hero {background: linear-gradient(120deg, #0B1B3A 0%, #0F3050 60%, #0A5C63 100%);
        border-radius: 22px; padding: 28px 32px; color: #fff; margin-bottom: 18px;
-       box-shadow: 0 18px 40px rgba(79, 70, 229, .25);}
+       box-shadow: 0 18px 40px rgba(11, 27, 58, .22);}
 .hero h1 {color: #fff; font-size: 2.1rem; margin: 0 0 6px; padding: 0;}
+.hero h1 em {font-style: normal; color: #00BFAE;}
 .hero p {margin: 0; opacity: .9; font-size: 1.02rem;}
 .hero .chips {margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap;}
-.hero .chip {background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.28);
+.hero .chip {background: #B8F04F; color: #0B1B3A; font-weight: 600;
              border-radius: 999px; padding: 4px 12px; font-size: .82rem;}
 .stats {display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px;}
-.stat {background: #fff; border: 1px solid #E6E8F2; border-radius: 16px; padding: 14px 16px;}
-.stat .label {color: #6B7086; font-size: .8rem;}
-.stat .value {font-size: 1.45rem; font-weight: 700; color: #1E2235;}
+.stat {background: #E5FDF1; border: 1px solid #C8F5D1; border-radius: 16px; padding: 14px 16px;}
+.stat .label {color: #416B75; font-size: .8rem;}
+.stat .value {font-size: 1.45rem; font-weight: 700; color: #0B1B3A;}
 .caps {display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 8px;}
-.cap {background: #fff; border: 1px solid #E6E8F2; border-radius: 16px; padding: 16px;}
+.cap {background: #EBF7FA; border: 1px solid #D3ECF2; border-radius: 16px; padding: 16px;}
 .cap .icon {font-size: 1.4rem; width: 40px; height: 40px; border-radius: 12px;
             display: flex; align-items: center; justify-content: center; margin-bottom: 8px;}
 .cap b {display: block; margin-bottom: 4px;}
-.cap span {color: #5B6077; font-size: .88rem;}
+.cap span {color: #416B75; font-size: .88rem;}
 .meta {display: flex; gap: 6px; flex-wrap: wrap; margin: 2px 0 10px;}
 .badge {border-radius: 999px; padding: 2px 10px; font-size: .78rem; font-weight: 600;
-        background: #EEF0F8; color: #474C63;}
+        background: #EBF7FA; color: #0B1B3A;}
 [data-testid="stChatMessage"] h1, [data-testid="stChatMessage"] h2,
 [data-testid="stChatMessage"] h3 {font-size: 1.08rem; font-weight: 700; padding: .6rem 0 .2rem;}
 @media (max-width: 760px) {.stats {grid-template-columns: repeat(2, 1fr);}
@@ -105,7 +106,7 @@ def badge(text: str, color: str | None = None) -> str:
 def show_header(show_welcome: bool) -> None:
     st.markdown(CSS, unsafe_allow_html=True)
     st.markdown(
-        '<div class="hero"><h1>🛒 Ask Your Store Data</h1>'
+        '<div class="hero"><h1>🛒 Ask Your <em>Store Data</em></h1>'
         "<p>Ask business questions in English or Spanish about the Superstore retail dataset.</p>"
         '<div class="chips"><span class="chip">LangGraph agent</span>'
         '<span class="chip">Text-to-SQL</span><span class="chip">Glossary RAG</span>'
@@ -130,7 +131,7 @@ def show_header(show_welcome: bool) -> None:
 
 def show_meta(turn: dict) -> None:
     """One line of badges: route, time, LLM calls and SQL attempts."""
-    label, icon, color = ROUTES.get(turn["route"], (turn["route"] or "unknown", "•", "#6B7086"))
+    label, icon, color = ROUTES.get(turn["route"], (turn["route"] or "unknown", "•", "#416B75"))
     parts = [badge(f"{icon} {label}", color), badge(f"⏱ {turn['latency_s']} s"),
              badge(f"{turn['llm_calls']} LLM calls")]
     if turn["route"] == "data_query":
@@ -158,7 +159,7 @@ def show_details(turn: dict) -> None:
             st.text(turn["context"] or "")
         elif turn["route"] == "report":
             filters = turn["filters"] or {}
-            chips = [badge(f"{key}: {value}", "#D97706") for key, value in filters.items() if value]
+            chips = [badge(f"{key}: {value}", "#4D7C0F") for key, value in filters.items() if value]
             st.markdown('<div class="meta">Filters: ' + ("".join(chips) or badge("none")) + "</div>",
                         unsafe_allow_html=True)
             tables = turn["report_tables"] or {}
