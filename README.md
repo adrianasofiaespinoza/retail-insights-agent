@@ -65,6 +65,8 @@ the local models (3B and 7B) running in Ollama.
 
 ## What it can answer
 
+![Welcome screen with dataset counts and the three things the agent can do](docs/welcome.png)
+
 | Route | Example | What happens |
 |---|---|---|
 | `data_query` | "¿Cuáles son los 5 clientes que más han comprado?" | The model writes a SQL query, the agent runs it (read-only) and explains the rows. If the query fails, the error is sent back to the model (up to 3 attempts). |
@@ -140,6 +142,7 @@ src/
   app.py       Streamlit UI and CLI entry point
 eval/          test cases, evaluation script, experiments and their results
 tests/         unit tests (most of them need no LLM)
+.streamlit/    UI theme
 docs/          failure cases
 ```
 
