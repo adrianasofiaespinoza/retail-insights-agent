@@ -54,7 +54,8 @@ def run_sql(sql: str, params: tuple = ()) -> dict:
 
     if not DB_PATH.exists():
         return {"ok": False, "rows": [],
-                "error": f"Database not found at {DB_PATH}. Run scripts/download_data.sh and scripts/build_db.py."}
+                "error": f"Database not found at {DB_PATH}. "
+                         "Run scripts/download_data.sh and scripts/build_db.py."}
 
     query = add_limit(sql)
     conn = None

@@ -10,7 +10,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 from chains import (  # noqa: E402
-    detect_language, extract_filters, profit_branch, report_branches, rows_to_text, sales_branch,
+    detect_language,
+    extract_filters,
+    profit_branch,
+    report_branches,
+    rows_to_text,
+    sales_branch,
     shipments_branch,
 )
 from config import DB_PATH  # noqa: E402

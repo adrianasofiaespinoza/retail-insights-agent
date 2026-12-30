@@ -63,7 +63,7 @@ def columns_of(rows: list[dict], ordered: bool) -> list[list]:
     if not rows:
         return []
     columns = []
-    for name in rows[0].keys():
+    for name in rows[0]:
         values = [normalize(row[name]) for row in rows]
         if not ordered:
             values = sorted(values, key=lambda v: (v is None, str(v)))

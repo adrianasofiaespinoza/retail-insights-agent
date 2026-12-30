@@ -13,10 +13,10 @@ import csv
 import sys
 import time
 
+import chains  # noqa: E402
+
 # run_eval adds src/ to sys.path, so chains and tools can be imported after it.
 from run_eval import RESULTS_DIR, load_cases, rows_match, run_eval
-
-import chains  # noqa: E402
 from tools import run_sql  # noqa: E402
 
 # ---------------------------------------------------------------------------
