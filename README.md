@@ -1,36 +1,55 @@
 # Ask Your Store Data
 
-An AI assistant that answers business questions in plain language (English or Spanish) about
-the **Superstore** dataset, a US retailer of furniture, office supplies and technology,
-with customers, products, orders, sales, discounts and profit. It runs fully on a laptop with local open-weight models
-(Ollama), built with LangChain and LangGraph.
+[![CI](https://github.com/adrianasofiaespinoza/ask-your-store-data/actions/workflows/ci.yml/badge.svg)](https://github.com/adrianasofiaespinoza/ask-your-store-data/actions/workflows/ci.yml)
 
-Final project for the AI Agents course — Tamya Chilcañan and Adriana Espinoza.
+An AI agent that answers business questions in plain language (English or Spanish) about the
+**Superstore** dataset, a US retailer of furniture, office supplies and technology. It writes and
+runs SQL, explains business terms with RAG and builds short reports, all on a laptop with local
+open-weight models (Ollama), built with LangChain and LangGraph.
+
+![Ask Your Store Data answering a question in Spanish, with the generated SQL and the result rows](docs/app.png)
+
+**Highlights**
+
+- **LangGraph agent with a router** that sends each question to one of three routes: text-to-SQL,
+  glossary RAG or a parallel report.
+- **Safe SQL tool:** read-only database, a single `SELECT` only, automatic `LIMIT`, and errors
+  sent back to the model for up to 3 attempts.
+- **Structured outputs** validated with Pydantic, and conversation memory per thread.
+- **Evaluated:** 18 / 20 test questions answered correctly and the router right in 20 / 20, plus
+  three experiments on inference settings, router prompts and the retry loop (see
+  [Evaluation](#evaluation)).
+- 56 unit tests and CI with Ruff and GitHub Actions.
+
+Team project with Tamya Chilcañan, final project of the AI Agents course.
 
 ## Quick start
 
-**Prerequisites:**
+**Prerequisites:** Python 3.10+ and [Ollama](https://ollama.com) running, with these models:
 
-- Python 3.10+ and [Ollama](https://ollama.com) running, with these models:
-
-  ```bash
-  ollama pull qwen2.5:3b && ollama pull qwen2.5-coder:7b && ollama pull nomic-embed-text
-  ```
-
-- A Kaggle API token to download the data: on kaggle.com go to **Settings → API → Create New
-  Token** and save the downloaded `kaggle.json` in `~/.kaggle/` (on Windows
-  `C:\Users\<you>\.kaggle\`). Never put this file inside the project.
+```bash
+ollama pull qwen2.5:3b && ollama pull qwen2.5-coder:7b && ollama pull nomic-embed-text
+```
 
 Then:
 
 ```bash
+git clone https://github.com/adrianasofiaespinoza/ask-your-store-data.git
+cd ask-your-store-data
 pip install -r requirements.txt
-bash scripts/download_data.sh      # Superstore CSV -> data/raw/
-python scripts/build_db.py         # CSV -> data/store.db (SQLite)
 streamlit run src/app.py
 ```
 
 Open the URL that Streamlit prints (usually http://localhost:8501) and ask a question.
+
+The SQLite database (`data/store.db`) is already in the repository. To rebuild it from the
+original CSV you need a Kaggle API token (**Settings → API → Create New Token** on kaggle.com,
+saved as `~/.kaggle/kaggle.json`, never inside the project):
+
+```bash
+bash scripts/download_data.sh      # Superstore CSV -> data/raw/
+python scripts/build_db.py         # CSV -> data/store.db (SQLite)
+```
 
 No web UI? Use the command line:
 
@@ -41,7 +60,8 @@ python src/app.py --trace --question "Dame un resumen de muebles en la región o
 ```
 
 On a CPU-only laptop an answer takes about 15–60 seconds. The first question is slower
-because Ollama loads the models into memory.
+because Ollama loads the models into memory. There is no hosted demo because the agent needs
+the local models (3B and 7B) running in Ollama.
 
 ## What it can answer
 
@@ -108,7 +128,7 @@ Embeddings: `nomic-embed-text`. The reasons for each value are written as commen
 ## Project structure
 
 ```
-data/          raw/ (downloaded CSV), store.db (built) and glossary.md (RAG source)
+data/          store.db (SQLite), glossary.md (RAG source) and raw/ (downloaded CSV, not committed)
 scripts/       download_data.sh, build_db.py
 src/
   config.py    model names and inference parameters per node
@@ -132,6 +152,7 @@ python eval/run_experiments.py e2          # router: zero-shot vs few-shot vs ch
 python eval/run_experiments.py e3          # retry loop on vs off
 python eval/run_experiments.py e3_creative # retry loop on vs off, with a high SQL temperature
 python -m unittest discover tests          # unit tests
+ruff check .                               # lint
 ```
 
 `eval/experiments.ipynb` reads the CSVs in `eval/results/` and shows the tables.
