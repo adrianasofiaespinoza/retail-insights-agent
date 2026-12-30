@@ -109,7 +109,7 @@ Embeddings: `nomic-embed-text`. The reasons for each value are written as commen
 
 ```
 data/          raw/ (downloaded CSV), store.db (built) and glossary.md (RAG source)
-scripts/       download_data.sh, build_db.py, try_chains.py (tries each chain alone)
+scripts/       download_data.sh, build_db.py
 src/
   config.py    model names and inference parameters per node
   schemas.py   Pydantic models: RouteDecision, SQLQuery
@@ -120,8 +120,7 @@ src/
   app.py       Streamlit UI and CLI entry point
 eval/          test cases, evaluation script, experiments and their results
 tests/         unit tests (most of them need no LLM)
-docs/          failure cases and AI usage log
-report/        project report
+docs/          failure cases
 ```
 
 ## Evaluation
