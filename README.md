@@ -1,13 +1,13 @@
-# Ask Your Store Data
+# Retail Insights Agent
 
-[![CI](https://github.com/adrianasofiaespinoza/ask-your-store-data/actions/workflows/ci.yml/badge.svg)](https://github.com/adrianasofiaespinoza/ask-your-store-data/actions/workflows/ci.yml)
+[![CI](https://github.com/adrianasofiaespinoza/retail-insights-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/adrianasofiaespinoza/retail-insights-agent/actions/workflows/ci.yml)
 
 An AI agent that answers business questions in plain language (English or Spanish) about the
 **Superstore** dataset, a US retailer of furniture, office supplies and technology. It writes and
 runs SQL, explains business terms with RAG and builds short reports, all on a laptop with local
 open-weight models (Ollama), built with LangChain and LangGraph.
 
-![Ask Your Store Data answering a question in Spanish, with the generated SQL and the result rows](docs/app.png)
+![Retail Insights Agent answering a question in Spanish, with the generated SQL and the result rows](docs/app.png)
 
 **Highlights**
 
@@ -34,8 +34,8 @@ ollama pull qwen2.5:3b && ollama pull qwen2.5-coder:7b && ollama pull nomic-embe
 Then:
 
 ```bash
-git clone https://github.com/adrianasofiaespinoza/ask-your-store-data.git
-cd ask-your-store-data
+git clone https://github.com/adrianasofiaespinoza/retail-insights-agent.git
+cd retail-insights-agent
 pip install -r requirements.txt
 streamlit run src/app.py
 ```

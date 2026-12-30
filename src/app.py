@@ -106,7 +106,7 @@ def badge(text: str, color: str | None = None) -> str:
 def show_header(show_welcome: bool) -> None:
     st.markdown(CSS, unsafe_allow_html=True)
     st.markdown(
-        '<div class="hero"><h1>🛒 Ask Your <em>Store Data</em></h1>'
+        '<div class="hero"><h1>🛒 Retail <em>Insights</em> Agent</h1>'
         "<p>Ask business questions in English or Spanish about the Superstore retail dataset.</p>"
         '<div class="chips"><span class="chip">LangGraph agent</span>'
         '<span class="chip">Text-to-SQL</span><span class="chip">Glossary RAG</span>'
@@ -211,7 +211,7 @@ def sidebar() -> str | None:
 
 
 def main_ui():
-    st.set_page_config(page_title="Ask Your Store Data", page_icon="🛒")
+    st.set_page_config(page_title="Retail Insights Agent", page_icon="🛒")
 
     # One thread_id per browser session = one conversation memory.
     if "thread_id" not in st.session_state:
